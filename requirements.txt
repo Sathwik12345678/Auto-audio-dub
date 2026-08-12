@@ -1,0 +1,16 @@
+# Core pipeline
+openai-whisper==20250625
+yt-dlp>=2025.7.0
+edge-tts>=7.0.0
+streamlit>=1.46.0
+
+# Translation / ML
+transformers>=4.45,<5.0
+torch>=2.2
+sentencepiece>=0.2.0
+indictranstoolkit>=1.1.1; platform_system != "Windows"
+safetensors>=0.4.5
+accelerate>=1.0
+
+# Utilities
+numpy>=1.26
