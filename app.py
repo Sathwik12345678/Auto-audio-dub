@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
 from dubber.config import Settings
 from dubber.logger import get_logger
-from dubber.pipeline import DubbingPipeline
+from dubber.pipeline import DubbingPipeline, format_completion_summary
 
 st.set_page_config(page_title='DubForge | Video Dubbing', page_icon='🎙️', layout='wide')
 
@@ -57,14 +57,16 @@ if start:
         result = DubbingPipeline(settings, logger, progress).run(url.strip())
         progress_bar.progress(1.0)
         status.success('Dubbing completed successfully.')
+        st.code(format_completion_summary(result), language=None)
         st.success(f'Output ready: {Path(result.output_video).name}')
         st.video(result.output_video)
         with open(result.output_video, 'rb') as f:
             st.download_button('⬇️ Download dubbed video', f, file_name=Path(result.output_video).name, mime='video/mp4', use_container_width=True)
-        a,b,c = st.columns(3)
-        a.metric('Detected language', result.source_language)
-        b.metric('Processing time', result.processing_time)
-        c.metric('Job ID', result.job_id)
+        a, b, c, d = st.columns(4)
+        a.metric('Source duration', result.source_duration)
+        b.metric('Output duration', result.output_duration)
+        c.metric('Detected language', result.source_language)
+        d.metric('Job ID', result.job_id)
     except Exception as exc:
         status.empty(); progress_bar.empty()
         st.error(f'Pipeline failed: {exc}')

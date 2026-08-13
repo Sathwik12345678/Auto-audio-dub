@@ -41,5 +41,11 @@ NLLB_LANG = {
     'ko': 'kor_Hang', 'zh': 'zho_Hans', 'ar': 'arb_Arab', 'tr': 'tur_Latn',
     'nl': 'nld_Latn', 'pl': 'pol_Latn', 'uk': 'ukr_Cyrl', 'vi': 'vie_Latn',
     'th': 'tha_Thai', 'id': 'ind_Latn', 'ms': 'zsm_Latn', 'sw': 'swh_Latn',
-    'he': 'heb_Hebr'
+    'he': 'heb_Hebr',
+    # Indic languages (NLLB-200 fallback support for Windows compatibility)
+    'hi': 'hin_Deva', 'hin': 'hin_Deva', 'te': 'tel_Telu', 'tel': 'tel_Telu',
+    'ta': 'tam_Taml', 'tam': 'tam_Taml', 'kn': 'kan_Knda', 'kan': 'kan_Knda',
+    'ml': 'mal_Mlym', 'mlt': 'mal_Mlym', 'mr': 'mar_Deva', 'mar': 'mar_Deva',
+    'gu': 'guj_Gujr', 'guj': 'guj_Gujr', 'bn': 'ben_Beng', 'ben': 'ben_Beng',
+    'pa': 'pan_Guru', 'pan': 'pan_Guru', 'ur': 'urd_Arab', 'ne': 'npi_Deva'
 }

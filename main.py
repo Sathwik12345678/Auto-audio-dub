@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).parent / 'src'))
 
 from dubber.config import Settings
 from dubber.logger import get_logger
-from dubber.pipeline import DubbingPipeline
+from dubber.pipeline import DubbingPipeline, format_completion_summary
 
 
 def main():
@@ -32,11 +32,8 @@ def main():
         print(f'[{step}/{total}] {msg}')
     result = DubbingPipeline(s, logger, progress).run(url)
     print('\n' + '='*62)
-    print('DUBBING COMPLETE')
-    print('='*62)
-    print(f'Output : {result.output_video}')
-    print(f'Language: {result.source_language}')
-    print(f'Time   : {result.processing_time}')
+    print(format_completion_summary(result))
+    print(f'Language         : {result.source_language}')
     print('='*62)
 
 if __name__ == '__main__':
